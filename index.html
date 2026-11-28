@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Orangutan, lowland rainforest</title>
+  <link rel="icon" href="data:," />
+  <style>
+    html, body { margin: 0; height: 100%; background: #060805; overflow: hidden; }
+    canvas { display: block; width: 100vw; height: 100vh; }
+    #loader {
+      position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: radial-gradient(ellipse at 50% 40%, #162012 0%, #060805 70%); color: #d9d2bd; z-index: 10;
+      font: 300 14px/1.6 ui-sans-serif, -apple-system, "Helvetica Neue", sans-serif; transition: opacity 1.2s ease;
+    }
+    #loader.done { opacity: 0; pointer-events: none; }
+    #loader h1 { font: 400 28px/1.2 ui-serif, Georgia, serif; letter-spacing: 0.04em; margin: 0 0 6px; color: #f0e8d2; }
+    #loader em { opacity: 0.6; font-style: italic; }
+    #bar { width: 260px; height: 1px; background: #ffffff1c; margin: 26px 0 12px; }
+    #bar i { display: block; height: 100%; width: 0; background: #d99a4e; transition: width .25s; }
+    #hud {
+      position: fixed; left: 0; right: 0; bottom: 0; padding: 18px 22px; display: flex; gap: 6px; flex-wrap: wrap;
+      align-items: center; justify-content: center; z-index: 5; transition: opacity .6s;
+      font: 400 12px/1 ui-sans-serif, -apple-system, "Helvetica Neue", sans-serif; color: #e9e3d2;
+    }
+    #hud.hidden { opacity: 0; pointer-events: none; }
+    #hud button {
+      font: inherit; color: inherit; background: #0b0f09a8; border: 1px solid #ffffff1f; border-radius: 99px;
+      padding: 8px 13px; cursor: pointer; backdrop-filter: blur(8px);
+    }
+    #hud button:hover { border-color: #ffffff55; }
+    #hud button.on { background: #e9e3d2; color: #12160f; border-color: transparent; }
+    #hud .gap { width: 14px; }
+    #toast {
+      position: fixed; top: 18px; left: 50%; transform: translateX(-50%); z-index: 6; opacity: 0; transition: opacity .4s;
+      font: 400 12px/1.4 ui-sans-serif, -apple-system, sans-serif; color: #eee8d8; background: #0b0f09c0;
+      padding: 8px 14px; border-radius: 99px; pointer-events: none;
+    }
+    #toast.show { opacity: 1; }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="loader">
+    <h1>Orangutan</h1>
+    <em>Pongo pygmaeus, Bornean lowland forest</em>
+    <div id="bar"><i></i></div>
+    <div id="status">Waking up</div>
+  </div>
+  <div id="hud" class="hidden"></div>
+  <div id="toast"></div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
